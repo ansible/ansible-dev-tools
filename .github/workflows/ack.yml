@@ -15,4 +15,4 @@ permissions:
 
 jobs:
   ack:
-    uses: ansible/team-devtools/.github/workflows/ack-check.yml@fix/aap-103650-ack-workflow # temporary resolution check
+    uses: ansible/team-devtools/.github/workflows/ack-check.yml@1d4ddcdccc867ff21c1c19c45e1243c3a24c9c01 # AAP-103650
