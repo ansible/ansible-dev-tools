@@ -44,17 +44,25 @@ also retain their scheduled, manual, release, and merge-group source events.
 
 ## Rollout and verification
 
-1. Review and merge the shared team-devtools implementation and then the callers.
-   Callers pin the shared implementation to a reviewed commit. A new trusted
+Track production evidence in [rollout issue #821](https://github.com/ansible/ansible-dev-tools/issues/821).
+Keep AAP-103650 open until steps 2–6 have linked production evidence.
+PR-branch checks cannot prove the new default-branch-only trusted follower.
+The PR-event ACK must be green in its own right; a successful legacy
+`pull_request_target` run is not evidence for the migrated trigger.
+
+1. Shared team-devtools PR #551 has merged. All three callers pin its reviewed
+   merge commit `5c301590627b226ba341527cecedaefb00f23bf4` on shared `main`. A new trusted
    follow-up runs only after its definition exists on the default branch.
 2. Smoke-test a same-repository PR and a fork PR. Verify conventional title edits,
    label additions/removals, and new commits rerun ACK, and labels are applied
    without 403 errors. Unclassified PRs must fail until classified.
 3. Confirm the existing ACK required-check name and merge-queue behavior where
    configured. Verify stale runs cannot label or auto-merge a newer PR revision.
-4. With the optional bot token configured in the existing `ack` environment,
-   verify project enrollment and auto-merge for an eligible bot PR. Ordinary
-   contributors must never become eligible through PR content.
+4. The shared execution job selects `environment: ack`; that keyword is not
+   supported on a reusable-workflow caller job. Keep the named secret mappings,
+   and verify bot-token availability/scopes, project enrollment and auto-merge
+   for an eligible bot PR, or record explicit N/A if optional credentials are
+   absent. Ordinary contributors must never qualify through PR content.
 5. Where Sonar is configured, verify source-commit analysis and coverage on a
    fork PR and a push to the default branch. Preserve required check names.
 6. Record workflow-focused checks, CI results, and post-merge smoke results in
