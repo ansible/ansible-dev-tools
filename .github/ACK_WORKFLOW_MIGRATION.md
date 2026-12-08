@@ -26,8 +26,16 @@ PR trigger rather than requesting an event-policy exception.
 - Existing push workflows remain responsible for release drafts. The previous
   ACK release-update step was unreachable with its configured PR event types.
 
-Custom `minor` and `skip-changelog` rules are passed as trusted workflow inputs,
-preserving this repository's additional title, body, and branch rules.
+Custom `minor` and `skip-changelog` rules live only in `ack-update.yml`, passed
+as trusted `extra-label-rules` inputs. One JSON object corresponds to each
+original autolabeler block. Fields and patterns match with OR, as in Release
+Drafter; a branch match alone was already sufficient. Matching is case
+insensitive in the shared matcher. Release Drafter consumes existing labels for
+release drafting; its duplicate custom autolabeler entries have been removed.
+Changing to AND would tighten policy and requires a separate policy decision.
+
+Release Drafter's pinned matcher documents the executable behavior:
+[match-labels.ts](https://github.com/release-drafter/release-drafter/blob/72967cdc98ddd3160f1fc3dff619de365e137dd0/packages/autolabeler/src/match-labels.ts).
 
 ## Coverage analysis boundary
 
@@ -44,8 +52,12 @@ also retain their scheduled, manual, release, and merge-group source events.
 
 ## Rollout and verification
 
-Track production evidence in [rollout issue #821](https://github.com/ansible/ansible-dev-tools/issues/821).
+Track production evidence in
+[AAP-103650](https://redhat.atlassian.net/browse/AAP-103650).
 Keep AAP-103650 open until steps 2–6 have linked production evidence.
+These are required rollout sign-off gates, not optional checks. The initial
+caller merge installs the follower; post-merge smoke results are required
+before migration sign-off. PR-branch CI cannot satisfy those gates.
 PR-branch checks cannot prove the new default-branch-only trusted follower.
 The PR-event ACK must be green in its own right; a successful legacy
 `pull_request_target` run is not evidence for the migrated trigger.
