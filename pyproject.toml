@@ -17,9 +17,8 @@ dependencies = [
   "ansible-navigator>=26.1.3",
   "ansible-sign>=0.1.5",
   "molecule>=26.3.0",
-  "pytest-ansible>=26.4.0",
   "setuptools>=65.5.1",
-  "tox-ansible>=26.7.1",
+  "tox-ansible>=26.11.1",
 ]
 dynamic = ["version"]
 
@@ -371,7 +370,7 @@ enable = ["useless-suppression"]
 fail-on = ["useless-suppression"]
 
 [tool.pytest]
-addopts = ["--durations=10", "--showlocals", "-p no:pytest-ansible", "-p no:xdist", "-ra"]
+addopts = ["--durations=10", "--showlocals", "-p no:xdist", "-ra"]
 cache_dir = "./.cache/.pytest"
 filterwarnings = [
   # We raise one non critical warning from our own conftest.py:

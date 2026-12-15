@@ -20,8 +20,6 @@ The curated list of tools installed as part of the Ansible automation developer 
 
 [molecule](https://github.com/ansible/molecule): Molecule aids in the development and testing of Ansible content: collections, playbooks and roles
 
-[pytest-ansible](https://github.com/ansible/pytest-ansible): a pytest testing framework extension that provides additional functionality for testing Ansible module and plugin Python code.
-
 [tox-ansible](https://github.com/ansible/tox-ansible): an extension to the tox testing utility that provides additional functionality to check Ansible module and plugin Python code under different Python interpreters and Ansible core versions.
 
 [ansible-dev-environment](https://github.com/ansible/ansible-dev-environment): a utility for building and managing a virtual environment for Ansible content development.
@@ -51,9 +49,10 @@ ansible-lint                             <version>
 ansible-navigator                        <version>
 ansible-sign                             <version>
 molecule                                 <version>
-pytest-ansible                           <version>
 tox-ansible                              <version>
 ```
+
+For collection unit tests, install pytest in your Ansible Development Environment (ADE). See the [collection testing guide](https://docs.ansible.com/projects/dev-tools/user-guide/testing/) for setup and migration steps.
 
 ## Developer Notes
 

@@ -15,7 +15,6 @@ PKGS = [
     "ansible-navigator",
     "ansible-sign",
     "molecule",
-    "pytest-ansible",
     "tox-ansible",
 ]
 

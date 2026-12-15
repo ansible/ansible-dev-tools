@@ -70,8 +70,6 @@ extra:
       link: https://marketplace.visualstudio.com/items?itemName=redhat.ansible
     - name: creator-ee (github)
       link: https://github.com/ansible/creator-ee
-    - name: pytest-ansible
-      link: https://github.com/ansible-community/pytest-molecule
     - name: tox-ansible
       link: https://docs.ansible.com/projects/tox-ansible/
     - name: creator

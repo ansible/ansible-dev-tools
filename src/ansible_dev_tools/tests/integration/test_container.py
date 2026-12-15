@@ -3,6 +3,7 @@
 # cspell: ignore cinc
 from __future__ import annotations
 
+import json
 import shlex
 
 from typing import TYPE_CHECKING
@@ -36,8 +37,14 @@ def test_versions(exec_container: Callable[[str], subprocess.CompletedProcess[st
         exec_container: The container executor.
     """
     versions = exec_container("adt --version")
+    assert versions.returncode == 0, versions.stderr
+    assert "not installed" not in versions.stdout
     for pkg in PKGS:
         assert pkg in versions.stdout, f"{pkg} not found in version output"
+
+    installed = exec_container("python3 -m pip list --format=json")
+    assert installed.returncode == 0, installed.stderr
+    assert all(package["name"] != "pytest-ansible" for package in json.loads(installed.stdout))
 
 
 @pytest.mark.container

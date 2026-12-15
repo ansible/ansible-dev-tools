@@ -57,9 +57,8 @@ The workflow run results in -
 
 ![Alt text](./images/ci.png?raw=true "CI Run")
 
-The workflow uses tox-ansible, pytest-ansible to generate the matrix, which is used to run unit, sanity and integration tests.
+The workflow uses tox-ansible to generate the matrix for unit, sanity and integration tests.
 
 Refer to the [tox-ansible documentation] to see more options.
 
-[pytest-ansible]: https://docs.ansible.com/projects/pytest-ansible/
 [tox-ansible documentation]: https://docs.ansible.com/projects/tox-ansible/
