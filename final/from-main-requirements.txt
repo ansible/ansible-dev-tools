@@ -8,5 +8,4 @@ ansible-dev-environment @ git+https://github.com/ansible/ansible-dev-environment
 ansible-lint @ git+https://github.com/ansible/ansible-lint.git
 ansible-navigator @ git+https://github.com/ansible/ansible-navigator.git
 molecule @ git+https://github.com/ansible/molecule.git
-pytest-ansible @ git+https://github.com/ansible/pytest-ansible.git
 tox-ansible @ git+https://github.com/ansible/tox-ansible.git
