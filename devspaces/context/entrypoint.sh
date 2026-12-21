@@ -24,7 +24,7 @@ START_ID=$(( CURRENT_UID + 1 ))
 
 # Ensure user is in the wheel group for NOPASSWD sudo.
 # Use a temp file + cat to avoid sed -i which needs a writable /etc directory.
-if [ -w /etc/group ] && ! id -nG "$USER" 2>/dev/null | grep -qw wheel; then
+if [ -w /etc/group ] && ! id -nG "$USER" 2>/dev/null | grep -w wheel >/dev/null; then
     _tmp=$(mktemp)
     awk -F: -v u="$USER" '$1=="wheel"{$4=($4==""?u:$4","u)} {print $1":"$2":"$3":"$4}' /etc/group >"$_tmp"
     cat "$_tmp" >/etc/group
