@@ -564,6 +564,9 @@ PRE_COMMIT_COLOR = "always"
 TERM = "xterm-256color"
 
 [tool.uv]
+constraint-dependencies = [
+  "bracex>=2.7",
+]
 default-groups = "all"
 # incompatible with Windows
 environments = ["platform_system != 'Windows'"]
