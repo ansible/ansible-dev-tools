@@ -101,7 +101,19 @@ for file in /home/runner/.ansible/galaxy_token /etc/passwd /etc/group; do
 done
 
 # this must run as user root
-find "$DIR/dist/" -iname '*.whl' -maxdepth 1 -exec python3 -m pip install --no-cache-dir -c "$DIR/pip-constraints.txt" '{}[server]' \;
+_wheel_install_args=(--no-cache-dir -c "$DIR/pip-constraints.txt")
+_wheels=()
+while IFS= read -r -d '' _wheel; do
+    _wheels+=( "$_wheel" )
+done < <(find "$DIR/dist/" -maxdepth 1 -iname '*.whl' -print0)
+if ((${#_wheels[@]} == 0)); then
+    printf 'ERROR: no wheel found in %s/dist/\n' "$DIR" >&2
+    exit 1
+fi
+for _wheel in "${_wheels[@]}"; do
+    python3 -m pip install "${_wheel_install_args[@]}" "${_wheel}[server]"
+done
+unset _wheel _wheels _wheel_install_args
 
 # Overlay ADT ecosystem packages from git tip (final/from-main-requirements.txt,
 # shared with tox.env.devel) so :devel / date-tagged images pick up unreleased
