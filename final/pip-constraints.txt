@@ -1,0 +1,2 @@
+# Security floor for CVE-2026-62980; keep in sync with pyproject.toml / tool.uv.constraint-dependencies.
+bracex>=2.7

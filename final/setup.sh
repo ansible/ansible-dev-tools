@@ -101,13 +101,13 @@ for file in /home/runner/.ansible/galaxy_token /etc/passwd /etc/group; do
 done
 
 # this must run as user root
-find "$DIR/dist/" -iname '*.whl' -maxdepth 1 -exec python3 -m pip install --no-cache-dir '{}[server]' \;
+find "$DIR/dist/" -iname '*.whl' -maxdepth 1 -exec python3 -m pip install --no-cache-dir -c "$DIR/pip-constraints.txt" '{}[server]' \;
 
 # Overlay ADT ecosystem packages from git tip (final/from-main-requirements.txt,
 # shared with tox.env.devel) so :devel / date-tagged images pick up unreleased
 # tips. Leave default images on PyPI release versions from the wheel install.
 if [ "${ADT_IMAGE_FROM_MAIN:-0}" = "1" ]; then
-    python3 -m pip install --no-cache-dir --upgrade --force-reinstall \
+    python3 -m pip install --no-cache-dir -c "$DIR/pip-constraints.txt" --upgrade --force-reinstall \
         -r "$DIR/from-main-requirements.txt"
 fi
 
