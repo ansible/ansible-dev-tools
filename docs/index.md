@@ -38,7 +38,6 @@ The curated list of tools installed as part of the Ansible Development Tools inc
 - [ansible-navigator](https://docs.ansible.com/projects/navigator/) A text-based user interface (TUI) for Ansible.
 - [ansible-sign](https://docs.ansible.com/projects/sign/en/latest/): Utility for signing and verifying Ansible project directory contents.
 - [molecule](https://docs.ansible.com/projects/molecule/): Molecule aids in the development and testing of Ansible content: collections, playbooks and roles
-- [pytest-ansible](https://docs.ansible.com/projects/pytest-ansible/): A pytest plugin that enables the use of ansible in tests, enables the use of pytest as a collection unit test runner, and exposes molecule scenarios using a pytest fixture.
 - [tox-ansible](https://docs.ansible.com/projects/tox-ansible/): The tox-ansible plugin dynamically creates a full matrix of python interpreter and ansible-core version environments for running integration, sanity, and unit for an ansible collection both locally and in a Github action. tox virtual environments are leveraged for collection building, collection installation, dependency installation, and testing.
 
 ## Getting started

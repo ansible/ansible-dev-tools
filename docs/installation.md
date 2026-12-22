@@ -28,6 +28,10 @@ To upgrade ansible-dev-tools to the latest version, use the following pip comman
 
 `pip install --upgrade ansible-dev-tools`
 
+ADT has removed `pytest-ansible` from its package and community container images ahead of the plugin's planned December 2026 end of life. If your tests relied on the bundled plugin, see [Migrating from pytest-ansible](user-guide/testing.md#migrating-from-pytest-ansible).
+
+If the plugin is still installed after upgrading an existing environment, run `python -m pip uninstall pytest-ansible` there after you migrate your tests.
+
 ## Downgrade
 
 If needed, you can downgrade ansible-dev-tools to a specific version using the following pip command:

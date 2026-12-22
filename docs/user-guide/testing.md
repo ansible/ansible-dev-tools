@@ -58,31 +58,28 @@ or a playbook:
 This tells molecule what to run for the test. You can now run it with
 `molecule test`.
 
-## pytest-ansible
+## Collection unit tests with pytest
 
-By adding a special test to tests/integration, your molecule tests can be run
-alongside your unit tests with pytest-ansible
+Add `pytest` to your collection's `test-requirements.txt`. From the collection
+root, use Ansible Development Environment (ADE) to install the collection in
+editable mode with its test dependencies, then run pytest in that environment.
 
-```python
-"""Tests for molecule scenarios."""
-
-from __future__ import absolute_import, division, print_function
-
-from pytest_ansible.molecule import MoleculeScenario
-
-
-def test_integration(molecule_scenario: MoleculeScenario) -> None:
-    """Run molecule for each scenario.
-
-    :param molecule_scenario: The molecule scenario object
-    """
-    proc = molecule_scenario.test()
-    assert proc.returncode == 0
+```shell
+ade install -e '.[test]' --venv .venv --no-seed
+.venv/bin/python -m pytest tests/unit
 ```
 
-Calling pytest will now run your molecule scenarios as a pytest job.
+## Migrating from pytest-ansible
 
-Refer to the [pytest-ansible documentation] to see more options.
+ADT has removed `pytest-ansible` ahead of its [planned December 2026 end of life].
+If your unit tests relied on `--ansible-unit-inject-only`, switch to the ADE
+workflow above and remove the flag from your test commands. tox-ansible 26.11.1
+and later set up collection paths in their generated test environments.
+
+If your tests used the `molecule_scenario` fixture, run `molecule test --all`
+from the collection root or use the Molecule test type in tox-ansible.
+See the [upstream migration guide] for replacements for inventory and module
+fixtures. Update your collection's test requirements and CI after migrating.
 
 ## tox-ansible
 
@@ -131,5 +128,6 @@ This will avoid running tests with either of ansible-core 2.9 or devel.
 
 Refer to the [tox-ansible documentation] to see more options.
 
-[pytest-ansible documentation]: https://docs.ansible.com/projects/pytest-ansible/
+[planned December 2026 end of life]: https://forum.ansible.com/t/testing-ansible-content-with-plain-pytest-pytest-ansible-plugin-end-of-life-in-december-2026/46881
+[upstream migration guide]: https://github.com/ansible/pytest-ansible#where-to-go-next
 [tox-ansible documentation]: https://docs.ansible.com/projects/tox-ansible/

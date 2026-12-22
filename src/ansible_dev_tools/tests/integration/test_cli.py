@@ -26,6 +26,7 @@ def test_version(
     captured = capsys.readouterr()
     for pkg in PKGS:
         assert pkg in captured.out, f"{pkg} not found in version output"
+    assert "pytest-ansible" not in captured.out
 
 
 def test_server_fail_no_deps(
