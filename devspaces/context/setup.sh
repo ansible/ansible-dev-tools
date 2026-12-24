@@ -60,14 +60,14 @@ chown 0:0 /etc/subgid /etc/subuid
 if id user >/dev/null 2>&1
 then
   userdel user
-  # Add the user with the UID that the SCC will enforce
-  if ! useradd -u 1000 -G wheel,root -d /home/user --shell /bin/bash -m user; then
+  # Reserve the login name user for OpenShift-assigned UIDs.
+  if ! useradd -u 1000 -G wheel,root -d /home/user --shell /bin/bash -m developer; then
     echo "ERROR: Failed to create user with UID 1000" >&2
     exit 1
   fi
-  usermod -L user
+  usermod -L developer
   chmod 400 /etc/shadow
-  chown -R user /home/user
+  chown -R developer /home/user
 fi
 
 if [[ "${ENABLE_NOPASSWD_SUDO:-false}" == "true" ]]; then
